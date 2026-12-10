@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 
+const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+
 function App() {
   const [productos, setProductos] = useState([]);
   const [busqueda, setBusqueda] = useState("");
@@ -8,7 +10,7 @@ function App() {
   useEffect(() => {
     const controlador = new AbortController();
 
-    fetch("/api/buscar", {
+    fetch(`${API_URL}/api/buscar`, {
       signal: controlador.signal,
     })
       .then((respuesta) => {
